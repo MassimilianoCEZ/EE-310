@@ -9,16 +9,13 @@
 struct sockaddr_in sa_out, sa_in;
 int socket_id;
 
-
-
 // Flags indicating whether the WiFi or the
 // socket has been initialized
 
 bool socket_opened = false;
 bool WiFi_initialized = false;
 
-
-//-----------Access points-----------//
+//Access points
 #define MAX_APS 32
 
 //The networks found so far. New ones are only added at the end, so the index of a network never changes during a scan
@@ -26,20 +23,64 @@ static Wifi_AccessPoint ap_list[MAX_APS];
 static int ap_count = 0;
 
 
-//We connect without a password, so only open networks can be used
-bool isOpenAP(const Wifi_AccessPoint* ap)
-{
-	return (ap->flags & (WFLAG_APDATA_WEP | WFLAG_APDATA_WPA)) == 0;
-}
 
+
+
+//getter because ap_coutn is static and code outisde wifi.c cant modify it
 int getAPCount()
 {
 	return ap_count;
 }
-
+//getter of the AP based on index
 const Wifi_AccessPoint* getAP(int index)
 {
 	return &ap_list[index];
+}
+//getter of the status
+ConnectionStatus getConnectionStatus()
+{
+	switch(Wifi_AssocStatus())
+	{
+	case ASSOCSTATUS_ASSOCIATED:
+		WiFi_initialized = true;
+		return CONNECTION_OK;
+	case ASSOCSTATUS_CANNOTCONNECT:
+		return CONNECTION_FAILED;
+	default:
+		return CONNECTION_WAITING;	//searching, authenticating, waiting for the IP...
+	}
+}
+
+
+
+
+
+//Turns the Wi-Fi on. Returns 1 if it is ready, 0 if it failed
+int initWiFi()
+{
+	//Must be done only once, even if we come back to the list later
+	static bool ready = false;
+
+	//Initialize --WI-FI by default (without WFC)
+	if(!ready)
+		ready = Wifi_InitDefault(false);
+	return ready;
+}
+
+//Empties the list and looks for networks. updateAPList then fills it
+void startScan()
+{
+	ap_count = 0;
+	disconnectFromWiFi();	//does nothing if we are not connected
+
+	//Set scan mode to find APs
+	Wifi_ScanMode();
+}
+
+//We connect without a password, so only open networks can be used
+bool isOpenAP(const Wifi_AccessPoint* ap)
+{
+	return (ap->flags & (WFLAG_APDATA_WEP | WFLAG_APDATA_WPA)) == 0;
 }
 
 //Position of the SSID in ap_list, or -1 if it is not there
@@ -47,6 +88,7 @@ static int findSSID(const char* ssid)
 {
 	for(int i = 0; i < ap_count; i++)
 	{
+		//string compare strcmp
 		if(strcmp(ssid, ap_list[i].ssid) == 0)
 			return i;
 	}
@@ -84,28 +126,6 @@ bool updateAPList()
 	return ap_count > old_count;
 }
 
-//Turns the Wi-Fi on. Returns 1 if it is ready, 0 if it failed
-int initWiFi()
-{
-	//Must be done only once, even if we come back to the list later
-	static bool ready = false;
-
-	//Initialize --WI-FI by default (without WFC)
-	if(!ready)
-		ready = Wifi_InitDefault(false);
-	return ready;
-}
-
-//Empties the list and looks for networks. updateAPList then fills it
-void startScan()
-{
-	ap_count = 0;
-	disconnectFromWiFi();	//does nothing if we are not connected
-
-	//Set scan mode to find APs
-	Wifi_ScanMode();
-}
-
 //Starts the connection and returns immediately, getConnectionStatus tells how it goes
 void connectToAP(int index)
 {
@@ -116,21 +136,6 @@ void connectToAP(int index)
 	Wifi_SetIP(0,0,0,0,0);
 	Wifi_ConnectAP(&ap, WEPMODE_NONE, 0, 0); //< connects to the AP
 }
-
-ConnectionStatus getConnectionStatus()
-{
-	switch(Wifi_AssocStatus())
-	{
-	case ASSOCSTATUS_ASSOCIATED:
-		WiFi_initialized = true;
-		return CONNECTION_OK;
-	case ASSOCSTATUS_CANNOTCONNECT:
-		return CONNECTION_FAILED;
-	default:
-		return CONNECTION_WAITING;	//searching, authenticating, waiting for the IP...
-	}
-}
-
 
 
 
@@ -146,8 +151,8 @@ int openSocket()
 	//Opens an anonymous socket with a given type (UDP recommended) in the given domain (only IPv4 available for NDS) using the proper protocol (0 always in the NDS case). It returns the socket id.
  	socket_id = socket(AF_INET,SOCK_DGRAM,0);  
 
- 	//-----------Configure receiving side---------------------//
-
+ 	//Configure receiving side
+	//this is for me as reference to understand the code underneath 
 	/*
 		struct sockaddr_in {
 			unsigned short		sin_family;
@@ -165,7 +170,7 @@ int openSocket()
 	if(bind(socket_id, (struct sockaddr*)&sa_in, sizeof(sa_in)) < 0)
 		return 0; //Error binding the socket
 
-	//-----------Configure sending side-----------------------//
+	//Configure sending side
 
 	sa_out.sin_family = AF_INET;			//Type of address (Inet), IPv4
 	sa_out.sin_port = htons(OUT_PORT);		//set output port (same as input)
@@ -218,7 +223,6 @@ void disconnectFromWiFi()
 	Wifi_DisconnectAP();
 	WiFi_initialized = false;
 }
-
 
 int sendData(char* data_buff, int bytes)
 {

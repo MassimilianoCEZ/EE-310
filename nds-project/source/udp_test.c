@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include "wifi.h"
 #include "gps.h"
-#include "screen.h"
+#include "wifi_screen.h"
 
 #define UDPSIZE sizeof(GpsPacket)
 
@@ -11,7 +11,7 @@
 //TO REMIND MYSELF, explain that here an ACK its not really needed as you can just use the new position. it'd be useful if we were to send the tiles via wifi
 int main(void) {
 
-    screenInit();
+    wifiScreenInit();
 
     GpsPacket packet;
     int frame = 0;
@@ -20,9 +20,9 @@ int main(void) {
     while(1)
     {
         //The FSM manages the pages, here I only talk to the phone once we are connected
-        screenUpdate();
+        wifiScreenUpdate();
 
-        if (screenGetState() == SCREEN_GPS){
+        if (wifiScreenGetState() == WIFI_SCREEN_GPS){
             /*
             thanks to swiWaitForVBlank() I can have a counter of 3s here considering that one loop lasts 1/60s
             Im not using a timer bcs it doesnt need to be time accurate and its lower priority, it cant interrupt other parts of the program

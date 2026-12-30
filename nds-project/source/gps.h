@@ -1,3 +1,5 @@
+#ifndef GPS_H
+#define GPS_H
 
 #include <nds.h>
 #include "wifi.h"
@@ -32,3 +34,5 @@ int getGPSData(GpsPacket* packet, char* data_buff, int bytes);
 
 //Prints the values of the packet, always at the same place on the screen
 void printGPSData(const GpsPacket* packet);
+
+#endif // GPS_H
