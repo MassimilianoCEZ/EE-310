@@ -1,0 +1,70 @@
+<mxfile host="65bd71144e">
+    <diagram id="screenFSM" name="Screen FSM">
+        <mxGraphModel dx="711" dy="569" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="900" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="init" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontColor=#000000;" value="start" vertex="1">
+                    <mxGeometry height="30" width="50" x="40" y="370" as="geometry"/>
+                </mxCell>
+                <mxCell id="list" parent="1" style="shape=lineEllipse;line=horizontal;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;strokeWidth=2;shadow=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=13;" value="Network list&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;SCREEN_WIFI_LIST&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="150" width="150" x="240" y="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="conn" parent="1" style="shape=lineEllipse;line=horizontal;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;strokeWidth=2;shadow=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=13;" value="Connecting&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;SCREEN_CONNECTING&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="150" width="150" x="740" y="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="gps" parent="1" style="shape=lineEllipse;line=horizontal;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;strokeWidth=2;shadow=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=13;" value="GPS data&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;SCREEN_GPS&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="150" width="150" x="740" y="480" as="geometry"/>
+                </mxCell>
+                <mxCell id="err" parent="1" style="shape=lineEllipse;line=horizontal;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;strokeWidth=2;shadow=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=13;" value="Error&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;SCREEN_ERROR&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="150" width="150" x="240" y="480" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="init" style="html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#000000;fontSize=13;fontColor=#000000;labelBackgroundColor=#ffffff;" target="list" value="Wi-Fi ok">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="init" style="html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#000000;fontSize=13;fontColor=#000000;labelBackgroundColor=#ffffff;" target="err" value="Wi-Fi fail">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="list" style="html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#000000;fontSize=13;fontColor=#000000;labelBackgroundColor=#ffffff;" target="conn" value="touch open network">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="conn" style="html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#000000;fontSize=13;fontColor=#000000;labelBackgroundColor=#ffffff;" target="gps" value="connected">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="conn" style="html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#000000;fontSize=13;fontColor=#000000;labelBackgroundColor=#ffffff;" target="err" value="failed">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="err" style="html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#000000;fontSize=13;fontColor=#000000;labelBackgroundColor=#ffffff;" target="list" value="touch">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="l1" edge="1" parent="1" source="list" style="html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#000000;fontSize=13;fontColor=#000000;labelBackgroundColor=#ffffff;curved=1;exitX=0.35;exitY=0.023;exitDx=0;exitDy=0;entryX=0.65;entryY=0.023;entryDx=0;entryDy=0;" target="list" value="new network / next page">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="262" y="85"/>
+                            <mxPoint x="315" y="60"/>
+                            <mxPoint x="368" y="85"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="l3" edge="1" parent="1" source="conn" style="html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#000000;fontSize=13;fontColor=#000000;labelBackgroundColor=#ffffff;curved=1;exitX=0.35;exitY=0.023;exitDx=0;exitDy=0;entryX=0.65;entryY=0.023;entryDx=0;entryDy=0;" target="conn" value="waiting">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="762" y="85"/>
+                            <mxPoint x="815" y="60"/>
+                            <mxPoint x="868" y="85"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="l4" edge="1" parent="1" source="err" style="html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#000000;fontSize=13;fontColor=#000000;labelBackgroundColor=#ffffff;curved=1;exitX=0.35;exitY=0.977;exitDx=0;exitDy=0;entryX=0.65;entryY=0.977;entryDx=0;entryDy=0;" target="err" value="Wi-Fi fail">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="262" y="685"/>
+                            <mxPoint x="315" y="710"/>
+                            <mxPoint x="368" y="685"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
