@@ -1,0 +1,36 @@
+
+main() [udp_test.c]
+├── wifiScreenInit() [wifi_screen.c]                    once, at startup
+│   ├── initWiFi() [wifi.c]
+│   ├── if ok:    changeState(LIST) [wifi_screen.c]
+│   └── if fails: showError() [wifi_screen.c]
+│
+└── every frame:
+    ├── wifiScreenUpdate() [wifi_screen.c]
+    │   ├── LIST: updateList() [wifi_screen.c]
+    │   │   ├── readListTouch() [wifi_screen.c]
+    │   │   ├── updateAPList() [wifi.c]
+    │   │   │   ├── findSSID() [wifi.c]
+    │   │   │   └── isOpenAP() [wifi.c]
+    │   │   ├── if a network is touched: isOpenAP() [wifi.c]
+    │   │   │   └── if open: changeState(CONNECTING) [wifi_screen.c]
+    │   │   └── if a network was added: drawList() [wifi_screen.c]
+    │   │
+    │   ├── CONNECTING: updateConnecting() [wifi_screen.c]
+    │   │   ├── getConnectionStatus() [wifi.c]
+    │   │   ├── if connected: openSocket() [wifi.c]
+    │   │   │   ├── if ok:    changeState(GPS) [wifi_screen.c]
+    │   │   │   └── if fails: showError() [wifi_screen.c]
+    │   │   └── if failed: showError() [wifi_screen.c]
+    │   │
+    │   ├── GPS: nothing
+    │   │
+    │   └── ERROR: on touch, initWiFi() [wifi.c]
+    │       ├── if ok:    changeState(LIST) [wifi_screen.c]
+    │       └── if fails: showError() [wifi_screen.c]
+    │
+    └── if wifiScreenGetState() [wifi_screen.c] == WIFI_SCREEN_GPS:
+        ├── sendData("HELLO") [wifi.c]                  every 180 frames (about 3 s)
+        ├── getGPSData() [gps.c]
+        │   └── receiveData() [wifi.c]
+        └── if the packet is valid: printGPSData() [gps.c]

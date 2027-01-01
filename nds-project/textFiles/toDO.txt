@@ -1,0 +1,6 @@
+Can't connect: failures lead to the error page, where a touch tries again. The weak spot is CONNECTING, which has no timeout or cancel. If the library never reports success or failure, the program keeps running but the player is stuck on that page.
+
+Interrupted: GPS has no exit, so if the Wi-Fi drops, the screen keeps showing the last values with no warning. That may not count as a freeze, but it will look like one in a demo.
+
+The check is now looking at whether any of the Wi-Fi library calls can really block, especially receiving data after the connection drops. I'll send you the confirmed answer when it finishes.
+
