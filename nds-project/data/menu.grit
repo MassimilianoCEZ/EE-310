@@ -1,0 +1,17 @@
+# Cut the image into 8x8 tiles
+-gt
+
+# 4 bits per pixel = 16 colours. Must match BG_COLOR_16 in BGCTRL
+-gB4
+
+# Create the map: which tile goes in each cell
+-m
+
+# Store repeated tiles only once (also mirrored or recoloured ones)
+-mRtpf
+
+# Export the palette: the list of colours
+-p
+
+# Keep only the first 16 colours of the palette
+-pn16

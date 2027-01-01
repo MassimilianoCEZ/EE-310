@@ -1,6 +1,3 @@
-This is vibecoded because I didnt want to spend time on it
-
-
 
 main() [udp_test.c]
 ├── wifiScreenInit() [wifi_screen.c]                    once, at startup

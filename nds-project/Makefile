@@ -20,7 +20,7 @@ TARGET		:=	$(shell basename $(CURDIR))
 BUILD		:=	build
 SOURCES 	:= 	$(shell [ -d source ] && find source -type d) # source folder + all directories inside it
 DATA		:=
-INCLUDES	:=	include
+INCLUDES	:=	include $(SOURCES)
 GRAPHICS	:= 	data
 AUDIO       := 	audio
 PRECOMPILED := 	precompiled
@@ -36,6 +36,7 @@ CFLAGS	:=	-g -Wall -O0\
 		$(ARCH)
 
 CFLAGS	+=	$(INCLUDE) -DARM9
+CFLAGS	+=	-MMD -MP	# write a .d file with the headers each .c uses, so changing a header rebuilds them
 CXXFLAGS	:= $(CFLAGS) -fno-rtti -fno-exceptions
 
 ASFLAGS	:=	-g $(ARCH)

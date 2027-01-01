@@ -1,6 +1,6 @@
 #include <nds.h>
 #include <stdio.h>
-#include "wifi_screen.h"
+#include "[OBSOLETE]wifi_screen.h"
 #include "wifi.h"
 
 //Layout of the network list
