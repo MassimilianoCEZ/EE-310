@@ -34,7 +34,7 @@
                 <mxCell id="keys" parent="lane_ui" style="rounded=1;arcSize=10;absoluteArcSize=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="keys&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot; color=&quot;#6B6B6B&quot;&gt;buttons&lt;/font&gt;" vertex="1">
                     <mxGeometry height="50" width="140" x="20" y="265" as="geometry" />
                 </mxCell>
-                <mxCell id="touch" parent="lane_ui" style="rounded=1;arcSize=10;absoluteArcSize=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="touch&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot; color=&quot;#6B6B6B&quot;&gt;touch screen&lt;/font&gt;" vertex="1">
+                <mxCell id="touchscreen" parent="lane_ui" style="rounded=1;arcSize=10;absoluteArcSize=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="touchscreen&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot; color=&quot;#6B6B6B&quot;&gt;position touched&lt;/font&gt;" vertex="1">
                     <mxGeometry height="50" width="140" x="180" y="265" as="geometry" />
                 </mxCell>
                 <mxCell id="screen_main" parent="lane_ui" style="rounded=1;arcSize=10;absoluteArcSize=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="screen_main&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot; color=&quot;#6B6B6B&quot;&gt;top screen&lt;/font&gt;" vertex="1">
@@ -82,7 +82,7 @@
                 <mxCell id="control__keys" edge="1" parent="1" source="control" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="keys" value="">
                     <mxGeometry relative="1" as="geometry" />
                 </mxCell>
-                <mxCell id="control__touch" edge="1" parent="1" source="control" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="touch" value="">
+                <mxCell id="control__touchscreen" edge="1" parent="1" source="control" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="touchscreen" value="">
                     <mxGeometry relative="1" as="geometry" />
                 </mxCell>
                 <mxCell id="screen__screen_main" edge="1" parent="1" source="screen" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="screen_main" value="">
